@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKH Cine</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* Makes the image zoom slowly when you hover over the card */
+    .movie-wrap:hover img { transform: scale(1.05); transition: transform 0.4s; }
+
+    /* Dark gradient that appears over the image on hover */
+    .overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 60%, transparent);
+      display: none; /* hidden by default — JS will show/hide it */
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="main-nav" class="navbar navbar-expand-lg bg-white border-bottom py-3">
+  <div class="container">
+
+    <!-- id="site-title" lets JavaScript find and change this text -->
+    <span id="site-title" class="navbar-brand fw-bold text-warning fs-4">UKH Cine</span>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-dark btn-sm">Home</button>
+      <button class="btn btn-warning btn-sm" onclick="goHome()">Movies</button>
+<button id="reset-btn" class="btn btn-secondary btn-sm" onclick="resetNav()" style="display:none;">Reset</button>
+      <button class="btn btn-light btn-sm">Series</button>
+      <button class="btn btn-light btn-sm">Trending</button>
+      <button class="btn btn-light btn-sm">Favorites</button>
+      <button class="btn btn-warning btn-sm" onclick="showContact()">Contact</button>
+    </div>
+
+  </div>
+</nav>
+
+
+
+<div class="container py-5">
+
+  <!-- NOW SHOWING (3 interactive cards) -->
+  <h5 class="text-uppercase text-muted mb-3 fw-semibold">Now Showing</h5>
+  <div class="row g-4 mb-5">
+
+    <!-- CARD 1 — Inception -->
+    
+    <div class="col-md-4">
+      <div class="movie-wrap rounded-3 overflow-hidden position-relative"
+           style="height:200px; cursor:pointer;"
+           onmouseenter="showOverlay('overlay1')"
+           onmouseleave="hideOverlay('overlay1')">
+
+        <img src="1.jpeg" class="w-100 h-100 object-fit-cover" alt="Inception" />
+
+        <!-- Overlay — hidden until hover. id lets JS target it -->
+        <div id="overlay1" class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-3">
+          <h6 class="text-white fw-bold mb-1">Inception</h6>
+          <small class="text-warning mb-2"> 8.8 · Sci-Fi</small>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning btn-sm" onclick="bookMovie('Inception')">Book</button>
+            <button id="like1" class="btn btn-outline-light btn-sm" onclick="likeMovie(event, 'like1', 'Inception')">Like</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 2 — The Batman -->
+    <div class="col-md-4">
+      <div class="movie-wrap rounded-3 overflow-hidden position-relative"
+           style="height:200px; cursor:pointer;"
+           onmouseenter="showOverlay('overlay2')"
+           onmouseleave="hideOverlay('overlay2')">
+
+        <img src="2.webp" class="w-100 h-100 object-fit-cover" alt="The Batman" />
+
+        <div id="overlay2" class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-3">
+          <h6 class="text-white fw-bold mb-1">The Batman</h6>
+          <small class="text-warning mb-2">⭐ 7.9 · Action</small>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning btn-sm" onclick="bookMovie('The Batman')">🎟 Book</button>
+            <button id="like2" class="btn btn-outline-light btn-sm" onclick="likeMovie(event, 'like2', 'The Batman')">♥ Like</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 3 — Dune -->
+    <div class="col-md-4">
+      <div class="movie-wrap rounded-3 overflow-hidden position-relative"
+           style="height:200px; cursor:pointer;"
+           onmouseenter="showOverlay('overlay3')"
+           onmouseleave="hideOverlay('overlay3')">
+
+        <img src="3.jpeg" class="w-100 h-100 object-fit-cover" alt="Dune" />
+
+        <div id="overlay3" class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-3">
+          <h6 class="text-white fw-bold mb-1">Dune</h6>
+          <small class="text-warning mb-2">⭐ 8.0 · Sci-Fi</small>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning btn-sm" onclick="bookMovie('Dune')">🎟 Book</button>
+            <button id="like3" class="btn btn-outline-light btn-sm" onclick="likeMovie(event, 'like3', 'Dune')">♥ Like</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <!-- Hero Banner -->
+  <div class="row mb-5">
+    <div class="col">
+      <img src="4.jpeg" class="w-100 rounded-3" style="height:320px; object-fit:cover;" />
+    </div>
+  </div>
+
+  <!-- Top Rated -->
+  <h5 class="text-uppercase text-muted mb-3 fw-semibold">Top Rated</h5>
+  <div class="row mb-5">
+    <div class="col-md-3"><img src="5.jpeg"  class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">The Godfather</h6></div>
+    <div class="col-md-3"><img src="6.jpeg"  class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">The Dark Knight</h6></div>
+    <div class="col-md-3"><img src="7.webp"  class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Oppenheimer</h6></div>
+    <div class="col-md-3"><img src="8.jpeg"  class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Avengers: Endgame</h6></div>
+  </div>
+
+  <!-- Coming Soon -->
+  <h5 class="text-uppercase text-muted mb-3 fw-semibold">Coming Soon</h5>
+  <div class="row g-4 mb-3">
+    <div class="col-md-3"><img src="10.webp" class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Avatar 3</h6></div>
+    <div class="col-md-3"><img src="9.jpeg"  class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Top Gun: Maverick</h6></div>
+    <div class="col-md-3"><img src="12.jpeg" class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Spider-Man: NWH</h6></div>
+    <div class="col-md-3"><img src="11.webp" class="img-fluid rounded-3 w-100" style="height:200px; object-fit:cover;" /><h6 class="mt-2">Titanic</h6></div>
+  </div>
+
+</div>
+
+
+
+
+<footer class="border-top text-center py-3 text-muted">
+  <small id="footer-text"></small>
+</footer>
+
+
+
+<!--  JAVASCRIPT 
+
+  CONCEPTS USED:
+  1. Variables ; store data (siteName, year, likes)
+  2. Functions ;reusable blocks of code
+  3. DOM ;find HTML elements with getElementById
+  4. innerHTML ;read or change the content of an element
+  5. window.alert; show a popup message to the user
+  6. console.log; print a message in the browser DevTools
+
+ -->
+<script>
+
+  
+  // 1. VARIABLES — store values we use more than once
+ 
+  var siteName = "UKH Cine";
+  var year     = 2026;
+  var likes    = { like1: 0, like2: 0, like3: 0 };  // like counter for each movie
+
+
+  // 2. DOM + innerHTML ; write the footer text on load
+
+  document.getElementById("footer-text").innerHTML = "&copy; " + year + " " + siteName + " — All rights reserved";
+  console.log(siteName + " page loaded!");
+
+
+  // 3. FUNCTION ;show the overlay when mouse enters
+ 
+  function showOverlay(id) {
+    document.getElementById(id).style.display = "flex";
+  }
+
+
+  
+  // 4. FUNCTION ; hide the overlay when mouse leaves
+
+  function hideOverlay(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+
+  // 5. FUNCTION ; add a like and update the button
+
+  function likeMovie(event, btnId, title) {
+    event.stopPropagation();      // stops the click from bubbling up
+
+    likes[btnId]++;               // increase the like count by 1
+
+    // DOM + innerHTML ; update button text to show new like count
+    document.getElementById(btnId).innerHTML = "❤️ " + likes[btnId];
+    document.getElementById(btnId).className = "btn btn-danger btn-sm";
+
+    console.log(title + " — total likes: " + likes[btnId]);
+  }
+
+
+
+  // 6. FUNCTION ; book a movie using prompt + alert
+
+  function bookMovie(title) {
+    var name = window.prompt("Enter your name to book: " + title);
+
+    if (name) {   // only confirm if the user typed something
+      window.alert("Booking Confirmed!\n\nMovie: " + title + "\nName: " + name);
+      console.log("Booking: " + title + " — " + name);
+    }
+  }
+
+
+
+  // 7. FUNCTION ; change navbar style when Home is clicked
+
+ function goHome() {
+  document.getElementById("main-nav").style.backgroundColor = "#fff3cd";
+  document.getElementById("site-title").innerHTML = "Thanks for visiting </br>" + siteName;
+
+  // SHOW the reset button now that a change was made
+  document.getElementById("reset-btn").style.display = "block";
+
+  console.log("Navigated home");
+}
+
+function resetNav() {
+  document.getElementById("main-nav").style.backgroundColor = "white";
+  document.getElementById("site-title").innerHTML = siteName;
+
+  // HIDE the reset button again after resetting
+  document.getElementById("reset-btn").style.display = "none";
+
+  console.log("Navbar reset");
+}
+
+
+  // 8. FUNCTION ; show contact info in a popup
+
+  function showContact() {
+    window.alert("ukh.cine@email.com\n  +964 750 000 0000");
+  }
+
+</script>
+
+</body>
+</html>
